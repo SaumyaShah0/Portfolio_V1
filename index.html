@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saumya Shah portfolio</title>
+<meta name="description" content="Saumya Shah is a robotics and AI engineer working on vehicle instrumentation, embedded systems and data acquisition. Try interactive versions of the projects.">
+<meta property="og:title" content="Saumya Shah portfolio">
+<meta property="og:description" content="Saumya Shah is a robotics and AI engineer working on vehicle instrumentation, embedded systems and data acquisition. Try interactive versions of the projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#113d41">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Sections"><a href="#top">Saumya Shah</a><a href="#srdi">Suzuki R&amp;D</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<header class="hero" id="top">
+<div><h1>Saumya Shah</h1>
+<p>I build the electronics and software that let vehicles and machines report what they are doing. R&amp;D intern at Suzuki R&amp;D Center India, and M.Tech student in robotics and AI at Nirma University.</p>
+<div class="row"><a class="btn main" href="#projects">Try the projects</a><a class="btn" href="#contact">Contact me</a></div></div>
+<img src="saumya.jpg" alt="Saumya Shah smiling with arms spread behind a row of small four-wheeled electric vehicle platforms">
+</header>
+
+<section class="band alu" id="srdi"><div class="two">
+<div><h2>MITRA vehicle telemetry at Suzuki R&amp;D</h2>
+<span class="seal">Confidential, overview only</span>
+<p class="lead">MITRA is a micro e-mobility platform. My work is finding out which of the messages on its internal network carry useful measurements, and proving it against independent sensors.</p>
+<ul><li>Data acquisition and telemetry on Raspberry Pi 5, ESP32 and USB-CAN</li><li>Sensor and CAN data analysis in Python and MATLAB, including AI/ML pattern recognition</li><li>Controlled tests: stationary, straight line, turns, acceleration, braking and varying load</li><li>Troubleshooting of wiring, power and communication, with full technical documentation</li></ul>
+<p class="note">Signal maps, message IDs, results and hardware details are not published here.</p></div>
+<div id="game"><h3>Find the hidden signal</h3>
+<p class="note" style="margin-top:6px">A vehicle network carries many unlabelled values. One of these six is battery current. Pick the one that follows the sensor.</p>
+<svg class="main-plot" id="ref" viewBox="0 0 200 100" preserveAspectRatio="none" role="img" aria-label="Sensor trace with your chosen field overlaid"></svg>
+<div class="key note"><span><i style="background:var(--trace)"></i>Current sensor</span><span><i style="background:var(--red)"></i>Your pick</span></div>
+<div class="score" aria-live="polite" style="margin-top:12px"><span id="verdict">Choose a field to compare it with the sensor.</span><b id="rval"></b></div>
+<div id="cands"></div>
+<div class="row" style="align-items:center"><button id="again">New drive</button><span class="note">Simulated data, not from any real vehicle.</span></div></div>
+</div></section>
+
+<section class="band petrol" id="more"><h2>More projects at Suzuki R&amp;D</h2>
+<p class="lead">Four further SRDI projects, described at overview level. The simulations are illustrative and use no project data.</p>
+
+<article class="proj"><div><h3>Low-cost vehicle data logger</h3><span class="seal">Confidential, overview only</span>
+<p>A compact, low-cost unit that records what a vehicle is doing while it drives, much like a fitness tracker for a vehicle. I designed and built it on my own, from the sensor hardware and firmware to testing the finished unit.</p>
+<p class="tools">ESP32-S3, Embedded C/C++, Arduino framework</p></div>
+<div class="demo"><svg id="logplot" viewBox="0 0 200 80" preserveAspectRatio="none" style="height:130px" role="img" aria-label="Speed and current over time"></svg>
+<div class="key note" style="margin-top:8px"><span><i style="background:var(--trace)"></i>Speed</span><span><i style="background:var(--red)"></i>Current</span></div>
+<label for="thr" style="display:block;margin-top:10px;font-weight:500">Throttle</label><input type="range" id="thr" min="0" max="100" value="55">
+<div class="row" style="margin-top:4px"><button id="rec" class="main">Start logging</button><span class="note" id="recn"></span></div><div id="log"></div></div></article>
+
+<article class="proj"><div><h3>Substation inspection system</h3><span class="seal">Under R&amp;D</span>
+<p>One camera system being developed to cover 14 substation checks. Six work today and eight are in development. I lead and manage this group project. I also chose and set up the cameras and hardware, and wrote both the live feed and the overlay that lays the thermal image over the normal one, so a hot joint shows up on the exact part it belongs to.</p>
+<p class="tools">Thermal camera, vision camera, camera overlay, live feed</p></div>
+<div class="demo"><svg id="scene" viewBox="0 0 640 330" role="img" aria-label="Illustrated substation seen by a vision camera and a thermal camera"></svg>
+<label for="mix" class="mixl"><span>Vision</span><span>Camera overlay</span><span>Thermal</span></label><input type="range" id="mix" min="0" max="100" value="45">
+<div class="read" id="checkread" aria-live="polite"></div><div id="checks"></div></div></article>
+
+<article class="proj"><div><h3>Long-range vehicle control</h3>
+<p>Steering and throttle control of a real vehicle over LoRa, a low-power radio link, tested at up to 500 metres. I built the transmitter, the receiver on the vehicle and the firmware, as part of a colleague's project.</p>
+<p>LoRa works like speaking slowly across a noisy field: the message takes longer to say, but it can be understood from much further away.</p>
+<p class="tools">LoRa transmitter and receiver, firmware, steering and throttle</p></div>
+<div class="demo"><svg id="lora" viewBox="0 0 420 150" role="img" aria-label="Controller, radio reach and vehicle"></svg>
+<label for="sf" class="mixl"><span>Faster</span><span>Radio setting</span><span>Further</span></label><input type="range" id="sf" min="7" max="12" value="9">
+<div class="read" id="loraread" aria-live="polite"></div>
+<div class="row"><button id="fwd" class="main">Drive forward</button><button id="back">Drive back</button></div></div></article>
+
+<article class="proj"><div><h3>Ground penetrating radar on VMEM</h3><span class="seal">In progress, purpose confidential</span>
+<p>Mounting a ready-made ground penetrating radar (GPR) on the VMEM vehicle. I lead and manage this group project, and I designed the mount, fabricated it and fitted it to the vehicle. The current step is a universal mount.</p>
+<p>In general, this kind of radar sends pulses into the ground and records the echoes. Anything buried shows up as a curved arch, as in this simulation.</p>
+<p class="tools">Mount design, fabrication, vehicle fitting, GPR</p></div>
+<div class="demo"><svg id="cart" viewBox="0 0 420 62" role="img" aria-label="Vehicle carrying a radar over the ground"></svg><canvas id="radar" width="420" height="170" role="img" aria-label="Radar image built up as the vehicle moves"></canvas>
+<label for="pos" class="mixl"><span>Drive the vehicle to scan</span></label><input type="range" id="pos" min="0" max="100" value="62">
+<div class="read" id="gprread" aria-live="polite"></div>
+<div class="row"><button id="reveal" aria-pressed="false">Show buried objects</button><button id="ground">New ground</button></div></div></article>
+</section>
+
+<section class="band" id="projects"><h2>Projects you can operate</h2>
+<p class="lead">University and personal projects, each with a small simulation of the idea behind it. The numbers in them are illustrative.</p>
+
+<nav class="jump" aria-label="Projects"><a href="#sorting">Robotic sorting</a><a href="#arm-3dof">3-DOF arm</a><a href="#line-robot">Line robot</a><a href="#walker">Walking robot</a><a href="#racing">Race car</a><a href="#plc-hmi">PLC and HMI</a><a href="#energy">Energy</a><a href="#voting">Voting</a></nav>
+<article class="proj" id="sorting"><div><h3>Vision-guided robotic sorting</h3>
+<p>An industrial camera finds each part, and a UR10e robot picks it up and sorts it. Working solo, I handled camera-to-robot calibration, the coordinate transformation, and the integration of perception, motion planning and control into one working prototype.</p>
+<p class="tools">UR10e, industrial camera, computer vision</p></div>
+<div class="demo"><svg id="arm" viewBox="0 0 420 250" aria-label="Top view of a robot arm, parts on a table and two bins"></svg>
+<div class="read" id="armread" aria-live="polite">Select a part to pick it.</div>
+<div class="row"><button id="next" class="main">Sort next part</button><button id="refill">Reset parts</button></div></div></article>
+
+<article class="proj" id="arm-3dof"><div><h3>3-DOF pick-and-place arm</h3>
+<p>A robot arm with three moving joints that I designed and fabricated. I worked out the maths in both directions: where the gripper ends up for given joint angles (forward kinematics), and which angles reach a given point (inverse kinematics). It then drives the servo motors in real time.</p>
+<p class="tools">Arduino, servo control, kinematics, motion planning</p></div>
+<div class="demo"><svg id="a3" viewBox="0 22 420 226" role="img" aria-label="Three-joint robot arm on a table with a block and a target pad"></svg>
+<div class="sl"><label for="j0">Base</label><input type="range" id="j0" min="-90" max="90" value="0"><label for="j1">Shoulder</label><input type="range" id="j1" min="10" max="130" value="100"><label for="j2">Elbow</label><input type="range" id="j2" min="0" max="150" value="95"></div>
+<div class="read" id="a3read"></div><div class="row"><button id="a3go" class="main">Pick and place</button></div></div></article>
+
+<article class="proj" id="line-robot"><div><h3>Line-following robot with obstacle avoidance</h3>
+<p>A small robot that finds its own way. Infrared sensors under the front see the dark line and steer it, and when something blocks the path it drives around and rejoins the line. I integrated the sensors and motor control, then tested it in controlled environments.</p>
+<p class="tools">Infrared sensors, motor control, embedded programming</p></div>
+<div class="demo"><svg id="lf" viewBox="0 0 420 240" role="img" aria-label="Robot following a line on the floor" style="cursor:pointer"></svg>
+<div class="read" id="lfread" aria-live="polite"></div><div class="row"><button id="lfgo" class="main">Start robot</button><button id="lfadd">Add obstacle</button><button id="lfclr">Clear obstacles</button></div></div></article>
+
+<article class="proj" id="walker"><div><h3>Two-legged walking with reinforcement learning</h3>
+<p>I trained a simulated two-legged robot to walk by trial and error, using an algorithm called PPO. Like a toddler, it falls often at first, and each fall teaches it something. I built the training, testing and reward-plotting pipelines. Training on a GPU converged about 40% faster.</p>
+<p class="tools">BipedalWalker-v3, PPO, Python, PyTorch, Stable-Baselines3</p></div>
+<div class="demo"><svg id="bw" viewBox="0 0 420 190" role="img" aria-label="Two-legged robot attempting to walk"></svg>
+<label for="bwt" class="mixl"><span>Untrained</span><span>Training so far</span><span>Fully trained</span></label><input type="range" id="bwt" min="0" max="100" value="35">
+<div class="read" id="bwread" aria-live="polite"></div><div class="row"><button id="bwgo" class="main">Run attempt</button><span class="note">Scripted illustration, not the trained agent.</span></div></div></article>
+
+<article class="proj" id="racing"><div><h3>Self-driving race car with deep reinforcement learning</h3>
+<p>An agent that learned to steer, brake and accelerate from camera images alone, the way a person learns a racing game by watching the screen. It used a convolutional neural network, which is good at reading pictures, and scored above 850 in reward.</p>
+<p class="tools">Deep reinforcement learning, PyTorch, Stable-Baselines3, TensorBoard</p></div>
+<div class="demo"><svg id="rc" viewBox="0 0 420 240" role="img" aria-label="Cars learning to drive around a track"></svg>
+<div class="read" id="rcread"></div><div class="row"><button id="rcgo" class="main">Start learning</button><button id="rcnew">Forget everything</button></div>
+<p class="note">These cars really do learn in your browser. They use a much simpler method: five distance sensors, keeping the best driver each round.</p></div></article>
+
+<article class="proj" id="plc-hmi"><div><h3>PLC and HMI industrial control</h3>
+<p>Ladder-logic control applications on Mitsubishi and Allen-Bradley PLCs, linked to operator screens over Modbus TCP/IP and Ethernet/IP. In a team of two, I designed the HMI dashboards for status, alarms and process values, and validated the analog and digital I/O.</p>
+<p class="tools">Mitsubishi, Allen-Bradley, Modbus TCP/IP, Ethernet/IP</p></div>
+<div class="demo"><svg id="plc" viewBox="0 0 420 210" role="img" aria-label="Ladder rung controlling a pump that fills a tank"></svg>
+<div class="read" id="plcread" aria-live="polite"></div>
+<div class="row"><button id="pstart" class="main">Start pump</button><button id="pstop">Stop pump</button><button id="drain" aria-pressed="false">Drain valve</button></div></div></article>
+
+<article class="proj" id="energy"><div><h3>Smart energy monitoring</h3>
+<p>An appliance-level monitoring design that measures electrical parameters with embedded sensors, so people can see which device is using the power, live, instead of one total at the end of the month.</p>
+<p class="tools">Embedded sensing, data acquisition, IoT</p></div>
+<div class="demo"><div class="note">Total load right now</div><div class="big" id="watt" aria-live="polite"></div><div id="apps" style="margin-top:14px"></div></div></article>
+
+<article class="proj" id="voting"><div><h3>Blockchain-based secure voting</h3>
+<p>An electronic voting system in which a recorded vote cannot be quietly changed. Each vote is sealed together with the one before it, so altering one breaks the chain. I wrote and deployed the smart contracts on a local Ethereum test network, with MetaMask for voter authentication and signing.</p>
+<p class="tools">Solidity, Ethereum, Ganache, MetaMask, smart contracts</p></div>
+<div class="demo"><div class="row" style="margin-top:0" id="vb"><span style="font-weight:500">Vote for</span><button data-c="Asha">Asha</button><button data-c="Ravi">Ravi</button><button data-c="Meera">Meera</button></div>
+<div id="chain" tabindex="0" role="group" aria-label="Chain of recorded votes"></div>
+<div class="read" id="vread" aria-live="polite"></div><div class="row"><button id="vfix">Restore original votes</button><span class="note">Invented candidates. Seals are real SHA-256 hashes.</span></div></div></article>
+
+</section>
+
+<section class="band" id="skills"><h2>Skills, and where I used them</h2>
+<p class="lead">Choose a project to highlight the skills behind it.</p>
+<div class="row" id="filters" style="margin-top:24px"></div><div id="groups"></div></section>
+
+<section class="band alu" id="experience"><h2>Experience and education</h2><div class="jobs">
+<div class="job"><time>May 2026 to present</time><div><h3>R&amp;D Intern, Robotics and AI</h3><p>Suzuki R&amp;D Center India Pvt. Ltd. Vehicle data acquisition, telemetry and signal analysis, feasibility studies and proof-of-concept builds for low-cost instrumentation, using Python, MATLAB and LabVIEW.</p></div></div>
+<div class="job"><time>2026</time><div><h3>Event Host and Coordinator, Ideathon 2026</h3><p>SMILE Lab. Hosted the event from onboarding to final presentations, and coordinated participants, mentors, judges, scheduling and logistics.</p></div></div>
+<div class="job"><time>2025 to 2027</time><div><h3>M.Tech. in Robotics and Artificial Intelligence</h3><p>Department of Electronics and Instrumentation Engineering, Nirma University. CGPA 8.35.</p></div></div>
+<div class="job"><time>May to June 2024</time><div><h3>Software Developer Trainee</h3><p>TatvaSoft. Backend modules in C# and SQL, refactoring, debugging and production issue resolution.</p></div></div>
+<div class="job"><time>2021 to 2025</time><div><h3>B.E. in Computer Engineering</h3><p>LDRP Institute of Technology and Research. CGPA 6.77.</p></div></div>
+<div class="job"><time>Certificates</time><div><p style="margin:0">Python for Data Science. Simulink Game Day (IEEE and MathWorks). HP Power Lab 2.0 (Hindustan Petroleum). Tata Crucible Campus Quiz 2025. Certificate of participation from Adobe.</p></div></div>
+<div class="job"><time>Languages</time><div><p style="margin:0">English, Hindi and Gujarati.</p></div></div>
+</div></section>
+
+<section class="band petrol" id="contact"><h2>Get in touch</h2>
+<p class="lead">For work in vehicle instrumentation, data acquisition, robotics or automotive R&amp;D.</p>
+<p class="mail"><a href="mailto:saumyashah516@gmail.com">saumyashah516@gmail.com</a></p>
+<div class="row"><button class="main" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/saumya-shah-40a4ba285/">LinkedIn</a><a class="btn" href="https://github.com/SaumyaShah0">GitHub</a></div></section>
+<footer>Saumya Shah, 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
